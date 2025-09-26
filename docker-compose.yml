@@ -1,0 +1,37 @@
+services:
+  mysql:
+    container_name: mysql
+    image: mysql:8.0.23
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ayush@123
+      MYSQL_DATABASE: demo_db
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+  phpmyadmin:
+    container_name: phpmyadmin
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: ayush@123
+    depends_on:
+      - mysql
+  springboot:
+    container_name: springboot
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/demo_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ayush@123
+    ports:
+      - "8081:8080"
+    depends_on:
+      - mysql
+volumes:
+  mysql:
+
